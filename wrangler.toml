@@ -1,0 +1,29 @@
+name = "dfg-deep-finance"
+
+# See https://developers.cloudflare.com/workers/configuration/conf-file/
+# for all available options.
+
+# Compatibility date for Cloudflare Workers
+compatibility_date = "2024-01-01"
+
+# Enable Python Workers
+python_workers = true
+
+# Main entry point for the Worker Python script
+# This points to the Flask application file
+main = "yourapplication.py"
+
+# Environment variables available to the Worker
+[env.production]
+# Production-specific variables can be set here
+
+# Development environment variables
+[env.development]
+DB_DATABASE = "dfg_finance"
+DB_USERNAME = ""
+DB_PASSWORD = ""
+RAILWAY_REDIS_URL = ""
+
+# See https://developers.cloudflare.com/workers/runtime-apis/#exporting-a-fetch-handler
+# for more information about how to export a fetch handler.
+# WSGI will be auto-detected if no export is specified.
