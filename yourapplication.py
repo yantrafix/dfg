@@ -99,8 +99,11 @@ def setup_error_handlers(app):
         }), 500
 
 
-# WSGI entry point for Cloudflare Workers
-# This allows the Flask app to be deployed on Cloudflare Workers
+# Create app at module level for WSGI compatibility (Render, gunicorn)
+# This allows Render to use: gunicorn yourapplication:app
+app = create_app()
+
+# For Cloudflare Workers compatibility - wsgi entry point
 # The wrangler.toml configuration will handle the WSGI integration
 
 if __name__ == '__main__':
